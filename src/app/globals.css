@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-page: light-dark(#fff6e6, #21181b);
+  --color-ink: light-dark(#2a1a1f, #ffeedd);
+  --color-soft: light-dark(#6d565b, #cbb3ae);
+  --color-pink: light-dark(#f8b3a6, #6b2f3b);
+  --color-pink-dot: light-dark(#f4a093, #7a3845);
+  --color-plaster: light-dark(#ffe9cf, #3a262b);
+  --color-plaster-dot: light-dark(#d9a988, #8a626a);
+  --color-paper: light-dark(#fffdf6, #2c2024);
+  --color-rule: light-dark(#eadfcd, #46353a);
+  --color-line: light-dark(#d6336c, #ff7fa3);
+  --color-up: light-dark(#14713d, #7fdc9f);
+  --color-down: light-dark(#b3261e, #ff9d92);
+  /* The cartoon outline and the speech bubble look the same in both modes. */
+  --color-edge: #2a1a1f;
+  --color-bubble: #fffdf6;
+
+  --shadow-hard: 0 4px 0 var(--color-edge);
+
+  --animate-pop: pop 0.45s cubic-bezier(0.3, 1.7, 0.5, 1) 0.75s backwards;
+  --animate-shake: shake 0.5s 0.75s;
+  --animate-reveal: reveal 1s ease-out;
+  --animate-open: open 0.18s cubic-bezier(0.3, 1.5, 0.5, 1);
+
+  @keyframes pop {
+    from {
+      transform: rotate(-25deg) scale(0);
+    }
+  }
+
+  @keyframes shake {
+    20%,
+    60% {
+      transform: translateX(-7px) rotate(-2deg);
+    }
+    40%,
+    80% {
+      transform: translateX(7px) rotate(2deg);
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes open {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-titan-one), "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+
+/* These never stop, unless the visitor pauses them or prefers reduced motion. They are inline so
+   that --motion is read where the animation runs. */
+@theme inline {
+  --animate-drift: drift 2.4s linear infinite var(--motion, running);
+  --animate-wander: wander 9s ease-in-out infinite var(--motion, running);
+  --animate-sway: sway 2.6s ease-in-out infinite alternate var(--motion, running);
+  --animate-float: float 2.2s ease-in-out infinite alternate var(--motion, running);
+  --animate-bob: bob 1.3s ease-in-out infinite alternate var(--motion, running);
+  --animate-bounce: bounce 0.5s ease-out infinite alternate var(--motion, running);
+  --animate-breathe: breathe 1.3s ease-in-out infinite alternate var(--motion, running);
+  --animate-wave: wave 0.8s ease-in-out infinite alternate var(--motion, running);
+  --animate-wave-back: wave 0.8s ease-in-out infinite alternate-reverse var(--motion, running);
+  --animate-blink: blink 3.6s infinite var(--motion, running);
+  --animate-drip: drip 1.6s ease-in infinite var(--motion, running);
+  --animate-stream: stream 0.9s linear infinite var(--motion, running);
+  --animate-puddle: puddle 1.8s ease-out infinite var(--motion, running);
+  --animate-quiver: quiver 0.4s ease-in-out infinite alternate var(--motion, running);
+  --animate-ripple: ripple 1.8s ease-out infinite var(--motion, running);
+
+  /* One dot spacing, so the pattern repeats without a jump. */
+  @keyframes drift {
+    to {
+      transform: translate(18px, 18px);
+    }
+  }
+
+  @keyframes wander {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(-14deg);
+    }
+    35% {
+      transform: translate(14px, -22px) rotate(12deg);
+    }
+    70% {
+      transform: translate(-12px, 14px) rotate(26deg);
+    }
+  }
+
+  @keyframes sway {
+    from {
+      transform: rotate(-8deg);
+    }
+    to {
+      transform: rotate(8deg);
+    }
+  }
+
+  @keyframes float {
+    to {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes bob {
+    from {
+      transform: rotate(-1.5deg);
+    }
+    to {
+      transform: translateY(-7px) rotate(1.5deg);
+    }
+  }
+
+  @keyframes bounce {
+    from {
+      transform: scale(1.02, 0.97);
+    }
+    to {
+      transform: translateY(-11px);
+    }
+  }
+
+  @keyframes breathe {
+    to {
+      transform: scaleX(0.93);
+    }
+  }
+
+  @keyframes wave {
+    from {
+      transform: rotate(-4deg);
+    }
+    to {
+      transform: rotate(6deg);
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    92%,
+    100% {
+      transform: scaleY(1);
+    }
+    96% {
+      transform: scaleY(0.08);
+    }
+  }
+
+  @keyframes drip {
+    0% {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.6);
+    }
+    25%,
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(44px);
+    }
+  }
+
+  @keyframes stream {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    20%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(76px);
+    }
+  }
+
+  @keyframes puddle {
+    from {
+      opacity: 0.9;
+      transform: scale(0.7);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.15, 1.7);
+    }
+  }
+
+  @keyframes quiver {
+    to {
+      transform: scale(1.05, 0.92);
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      opacity: 0.5;
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.8);
+    }
+  }
+}
+
+@utility motion-paused {
+  --motion: paused;
+}
+
+@utility pink-dots {
+  background: radial-gradient(var(--color-pink-dot) 2.6px, transparent 3px) 0 0/18px 18px
+    var(--color-pink);
+}
+
+@utility plaster-dots {
+  background: radial-gradient(circle, var(--color-plaster-dot) 1.5px, transparent 2px) 0 0/8px 8px
+    var(--color-plaster);
+}
+
+/* The bandage around everything that can be changed in the sentence. */
+@utility plaster {
+  @apply my-1 inline-flex items-center rounded-full border-3 border-edge px-4.25 py-0.75 align-middle leading-[1.1] shadow-hard transition-transform duration-150 plaster-dots hover:-rotate-[1.5deg];
+}
+
+@utility page-width {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: max(20px, 4vw);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-line);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
